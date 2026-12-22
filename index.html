@@ -13,17 +13,20 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Fresho Mart","telephone":"+91 9444555721","description":"Fresh vegetables and fruits in Tirutani and Thirupattur, Tamil Nadu.","areaServed":["Tirutani","Thirupattur"],"address":{"@type":"PostalAddress","streetAddress":"Tiruvannamalai Rd, Iyyanpalayam","addressLocality":"Tirupathur","addressRegion":"Tamil Nadu","postalCode":"635602","addressCountry":"IN"}}</script>
 <style>
 /* Fresho Mart: deep green #073219, leaf #2f8f2f, light green #eaf6e2, lime #b8ea5c, white */
+/* Mukta Malar draws small old-style numbers, so digits come from Baloo Thambi 2 */
+@font-face{font-family:Digits;font-weight:400;src:url(fonts/digits-400.woff2) format("woff2");unicode-range:U+30-39}
+@font-face{font-family:Digits;font-weight:600 800;src:url(fonts/digits-700.woff2) format("woff2");unicode-range:U+30-39}
 :root{color-scheme:light;--deep:#073219;--leaf:#237a2b;--pale:#eaf6e2;--lime:#b8ea5c;--ink:#0d2b19;--soft:#4a6353}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Mukta Malar",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Digits,"Mukta Malar",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
 h1,h2,h3,p,ul{margin:0;padding:0}
-h1,h2,h3{font-family:"Baloo Thambi 2","Mukta Malar",system-ui,sans-serif;text-wrap:balance}
+h1,h2,h3{font-family:"Baloo Thambi 2",Digits,"Mukta Malar",system-ui,sans-serif;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;line-height:1.08;letter-spacing:-.01em}
 a{color:inherit}img{display:block;max-width:100%}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 section{padding-block:clamp(64px,8vw,112px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:0;border-radius:99px;background:var(--lime);color:var(--deep);font:700 17px/1.2 "Mukta Malar",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:0;border-radius:99px;background:var(--lime);color:var(--deep);font:700 17px/1.2 Digits,"Mukta Malar",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:#cbf47c}.btn:active{transform:scale(.97)}
 .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff59}.btn.line:hover{background:#ffffff1a}
 .btn.dark{background:var(--deep);color:#fff}.btn.dark:hover{background:#0e4a27}
@@ -155,7 +158,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .ring .item{width:clamp(88px,13vw,184px);height:auto;margin:calc(clamp(88px,13vw,184px)/-2);will-change:transform}
 .ring .core{top:20%;width:clamp(140px,16.5vw,228px);height:auto;translate:-50% -50%;z-index:100;pointer-events:none}
 .ring::after{content:"";position:absolute;left:50%;top:64%;width:min(84%,1080px);aspect-ratio:4.6;translate:-50% -50%;border:2px solid #ffffff1f;border-radius:50%;z-index:0}
-.pause{min-height:44px;padding:4px 20px;border:0;border-radius:99px;background:#ffffff1a;color:#fff;font:600 16px "Mukta Malar",system-ui;cursor:pointer}
+.pause{min-height:44px;padding:4px 20px;border:0;border-radius:99px;background:#ffffff1a;color:#fff;font:600 16px Digits,"Mukta Malar",system-ui;cursor:pointer}
 .pause:hover{background:#ffffff33}
 </style>
 <section class="orbit on-dark" id="orbit"><div class="wrap">
@@ -168,7 +171,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
 .head p{max-width:34em;margin-top:12px;color:var(--soft)}
 .tabs{display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--pale)}
-.tabs button{min-height:46px;padding:6px 20px;border:0;border-radius:99px;background:none;color:var(--ink);font:600 16px "Mukta Malar",system-ui,sans-serif;cursor:pointer}
+.tabs button{min-height:46px;padding:6px 20px;border:0;border-radius:99px;background:none;color:var(--ink);font:600 16px Digits,"Mukta Malar",system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
 .goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;list-style:none}
 .goods img{width:100%;height:auto;aspect-ratio:1;padding:9%;background:var(--pale);border-radius:28px;transition:padding .35s}
@@ -176,7 +179,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 .row h3{font-size:21px;font-weight:700;line-height:1.15}
 .row p{font-size:16px;line-height:1.35;color:var(--soft)}
-.add{flex:none;min-width:72px;min-height:44px;border:0;border-radius:99px;background:var(--pale);color:var(--deep);font:700 16px "Mukta Malar",system-ui,sans-serif;cursor:pointer}
+.add{flex:none;min-width:72px;min-height:44px;border:0;border-radius:99px;background:var(--pale);color:var(--deep);font:700 16px Digits,"Mukta Malar",system-ui,sans-serif;cursor:pointer}
 .add:hover{background:var(--lime)}
 .center{margin-top:44px;text-align:center}
 #moreBtn .ic{transition:transform .3s}#moreBtn[aria-expanded=true] .ic{transform:rotate(180deg)}
@@ -280,7 +283,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .visit{margin-top:24px}.visit a{color:var(--leaf);font-weight:700}
 .contact form{display:grid;gap:18px;padding:clamp(22px,3vw,36px);border-radius:32px;background:#fff}
 label{display:grid;gap:6px;font-weight:600}
-input,select,textarea{width:100%;min-height:52px;padding:10px 16px;border:2px solid #cfe3c6;border-radius:14px;background:#fff;color:var(--ink);font:400 17px/1.4 "Mukta Malar",system-ui,sans-serif}
+input,select,textarea{width:100%;min-height:52px;padding:10px 16px;border:2px solid #cfe3c6;border-radius:14px;background:#fff;color:var(--ink);font:400 17px/1.4 Digits,"Mukta Malar",system-ui,sans-serif}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--leaf)}
 .sent{font-size:16px}.sent:empty{display:none}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -304,11 +307,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justif
 .float a+a{background:#fff}.float .ic{width:24px;height:24px}
 .bar{position:fixed;left:50%;bottom:18px;z-index:16;transform:translate(-50%,140px);visibility:hidden;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 26px;border-radius:99px;background:var(--deep);color:#fff;outline:2px solid #ffffff2e;box-shadow:0 10px 36px #07321966;white-space:nowrap;transition:transform .35s,visibility .35s}
 .bar.show{transform:translate(-50%,0);visibility:visible}
-.bar button{min-height:44px;border:0;background:none;color:#d5e6d4;font:600 16px "Mukta Malar",system-ui;text-decoration:underline;cursor:pointer}
+.bar button{min-height:44px;border:0;background:none;color:#d5e6d4;font:600 16px Digits,"Mukta Malar",system-ui;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.bar{width:calc(100% - 24px);bottom:12px;gap:8px;padding-left:20px;justify-content:space-between}.bar .btn{padding-inline:18px;font-size:16px}.bar.show~.float{display:none}.float a{width:50px;height:50px}}
 </style>
 <footer class="on-dark"><div class="wrap"><a class="logo" href="#home"><img src="img/logo.svg" width="150" height="140" alt="Fresho Mart" loading="lazy"></a><span>Vegetables and fruits in Tirutani and Thirupattur</span><a href="tel:+919444555721">94445 55721</a><span>© 2026 Fresho Mart</span></div></footer>
 
+<style>
+/* ---------- Tablet and phone layout ---------- */
+.qty button{border-radius:50%}.qty button:focus-visible{outline:2px solid var(--lime);outline-offset:-5px}
+.visit a,footer a:not(.logo){display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:1000px){
+.goods{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}
+.goods li{position:relative}
+.goods img{border-radius:22px}
+.row{display:block;margin-top:10px}
+.row h3{font-size:19px}.row p{font-size:15px}
+.goods .ctl{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:flex-end}
+.goods img{padding:13%}
+.goods .ctl .add{width:44px!important;height:44px;min-width:0;padding:0;background:var(--deep);color:var(--lime);font-size:0}
+.goods .ctl .add::before{content:"+";font:700 26px/44px system-ui}
+.goods .ctl .add:hover{background:var(--leaf);color:#fff}
+.fly{display:none}
+.ring{height:480px}
+footer{text-align:center}footer .wrap{flex-direction:column;gap:14px}
+.shop{min-height:340px}.shop img{width:46%;right:-4%;top:auto;bottom:88px}
+.shop address{max-width:62%}
+}
+@media(max-width:900px) and (min-width:601px){
+.people{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.people li{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media(max-width:760px){
+.shop{min-height:0;padding:24px}
+.shop h3{font-size:36px}.shop p{font-size:20px}
+.shop img{width:44%;top:16px;bottom:auto;right:-3%}
+.shop address{max-width:58%;margin:8px 0 0}
+.shop .btn{margin-top:28px;width:100%}
+.shop:first-child .btn{margin-top:72px}
+.shop+.shop img{top:62px}
+.shop+.shop .btn{margin-top:36px}
+}
+@media(max-width:600px){
+section{padding-block:56px}
+h2{font-size:31px}
+.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.hero h1{font-size:clamp(38px,11.4vw,50px)}
+.acts{flex-wrap:wrap;gap:10px}.acts .btn{flex:1 1 auto;padding-inline:14px;font-size:16px;gap:8px}
+.farm .ta{font-size:20px}.plots h3{font-size:18px;margin-top:12px}.plots p{font-size:15px;line-height:1.45}
+.plots figure:first-child h3{font-size:22px}.plots figure:first-child p{font-size:17px}
+.strip span{font-size:20px;padding:8px 18px}.strip img{width:44px;height:44px}
+.ring{height:350px}.orbit{padding-block:48px 28px}
+.center,.more{margin-top:32px}.center .btn{width:100%}
+.plan .btn{width:100%}.key{justify-content:space-between;gap:4px 12px}
+.people{margin-top:28px}.people li{padding:16px}.people i{width:62px;height:62px;font-size:27px}
+.shops,.plots{margin-top:26px}
+footer{padding:40px 0 112px}
+}
+</style>
 <div class="bar on-dark" id="bar" role="region" aria-label="Your shopping list"><b id="count"></b><button id="clear">Clear</button><a class="btn" id="send" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#chat"/></svg>Send list</a></div>
 <div class="float"><a target="_blank" rel="noopener" href="https://wa.me/919444555721?text=Hello%20Fresho%20Mart%2C%20I%20have%20a%20question." aria-label="WhatsApp Fresho Mart"><svg class="ic"><use href="#chat"/></svg></a><a href="tel:+919444555721" aria-label="Call Fresho Mart"><svg class="ic"><use href="#call"/></svg></a></div>
 
@@ -526,7 +581,7 @@ else{
       heap.style.scale=1.04;heap.style.translate=`${(-cx*22).toFixed(1)}px ${(8-cy*10+Math.min(y*.05,40)).toFixed(1)}px`;
       copy.style.translate=`${(cx*10).toFixed(1)}px 0`;
       fly.forEach((f,i)=>{const z=+f.dataset.z,s=t/1000;
-        f.style.translate=`${(-cx*46*z+Math.sin(s*.7+i*2)*7).toFixed(1)}px ${(-cy*34*z+Math.sin(s*.9+i*1.7)*12-y*.11*z).toFixed(1)}px`;
+        f.style.translate=`${(-cx*46*z+Math.sin(s*.7+i*2)*7).toFixed(1)}px ${(-cy*34*z+Math.sin(s*.9+i*1.7)*12-y*(cw<941?.02:.11)*z).toFixed(1)}px`;
         f.style.rotate=`${(Math.sin(s*.5+i)*9+y*.05*(i%2?1:-1)).toFixed(1)}deg`});
     }
     if(seen.get(hero)){
