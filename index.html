@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fresho Mart</title>
-<meta name="description" content="Fresho Mart sells fresh vegetables and fruits in Tirutani and Thirupattur, with 200 shops planned across Tamil Nadu. Call 94445 55721.">
+<meta name="description" content="Fresho Mart sells garden-fresh, naturally grown vegetables and fruits with no chemicals added in Tirutani and Thirupattur, with 200 shops planned across Tamil Nadu. Call 94445 55721.">
 <meta name="theme-color" content="#073219">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -69,7 +69,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .hero{padding:0;background:var(--deep);color:#fff;overflow:clip}
 .hero .wrap{position:relative;z-index:1;padding-top:clamp(36px,5vw,72px)}
 .hero h1{font-size:clamp(42px,6vw,84px);font-weight:800;line-height:.98;letter-spacing:-.02em;max-width:11em}
-.hero p{max-width:33em;margin:18px 0 28px;font-size:19px;color:#d5e6d4}
+.hero p{text-wrap:pretty;max-width:33em;margin:18px 0 28px;font-size:19px;color:#d5e6d4}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hero img{width:100%;aspect-ratio:16/8.1;object-fit:cover;object-position:50% 0;margin-top:-23vw;mask-image:linear-gradient(#0000,#000 14%);-webkit-mask-image:linear-gradient(#0000,#000 14%);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
@@ -77,12 +77,30 @@ section{padding-block:clamp(64px,8vw,112px)}
 @media(max-width:600px){.hero img{aspect-ratio:1/1;object-position:72% 0;margin-top:-34px}.acts .btn{flex:1 1 100%}.hero p{font-size:18px}}
 </style>
 <section class="hero on-dark" id="home"><div class="wrap">
-<h1>Your town’s vegetable and fruit shop</h1>
-<p>Fresho Mart is open in Tirutani and Thirupattur, with 200 shops planned across Tamil Nadu.</p>
+<h1>Fresh from the garden to your town</h1>
+<p>Naturally grown vegetables and fruits, with no chemicals added. Fresho Mart is open in Tirutani and Thirupattur, with 200 shops planned across Tamil Nadu.</p>
 <div class="acts"><a class="btn" href="#produce">Make a shopping list</a><a class="btn line" href="tel:+919444555721"><svg class="ic"><use href="#call"/></svg>Call the shop</a></div>
 </div>
 <img src="img/hero.jpg" width="1536" height="864" alt="Tomatoes, brinjal, okra, drumstick, carrots, bananas, mangoes, papaya and pomegranate heaped together" fetchpriority="high">
 </section>
+
+<style>
+.farm{padding-bottom:0}
+.farm .ta{margin-top:10px;font-size:22px;font-weight:600;color:var(--leaf)}
+.plots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px 20px;margin:36px 0 0}
+.plots figure{margin:0}
+.plots img{width:100%;height:clamp(300px,34vw,460px);object-fit:cover;border-radius:28px}
+.plots h3{margin-top:18px;font-size:24px;font-weight:700;line-height:1.15}
+.plots p{margin-top:4px;color:var(--soft);max-width:32em}
+@media(max-width:860px){.plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.plots figure:first-child{grid-column:1/-1}.plots img{height:clamp(220px,58vw,420px);border-radius:22px}.plots h3{font-size:21px}}
+</style>
+<section class="farm" id="garden"><div class="wrap">
+<h2>Grown naturally, sold fresh</h2><p class="ta" lang="ta">தோட்டத்திலிருந்து உங்கள் ஊருக்கு</p>
+<div class="plots">
+<figure><img src="img/farm-field.jpg" width="1400" height="933" alt="Rows of vegetable plants on a farm at sunrise, with two baskets of fresh harvest" loading="lazy"><figcaption><h3>From the garden</h3><p>Grown the natural way, in good soil, water and sunlight.</p></figcaption></figure>
+<figure><img src="img/farm-picking.jpg" width="800" height="1000" alt="Hands picking a ripe tomato from the plant" loading="lazy"><figcaption><h3>Picked fresh</h3><p>Harvested and brought to our shops.</p></figcaption></figure>
+<figure><img src="img/farm-basket.jpg" width="800" height="1000" alt="Basket of brinjal, okra, chillies, tomatoes and drumstick on the farm" loading="lazy"><figcaption><h3>No chemicals added</h3><p>Just vegetables and fruits, as nature gives them.</p></figcaption></figure>
+</div></div></section>
 
 <style>
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
