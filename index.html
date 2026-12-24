@@ -64,16 +64,19 @@ section{padding-block:clamp(64px,8vw,112px)}
 .top .logo img{width:auto;height:50px}
 .top nav{display:flex;gap:6px;margin-left:auto}
 .top nav a{padding:10px 14px;text-decoration:none;border-radius:99px}
-.top nav a:hover{background:#ffffff1a}
+.top nav a{white-space:nowrap}.top nav a:hover{background:#ffffff1a}
 .top .btn{min-height:46px;padding:6px 20px;white-space:nowrap}
 .menu{display:none;margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;cursor:pointer}
 .menu svg{margin:auto;display:block;width:24px;height:24px}
-@media(max-width:940px){.menu{display:block}.top .wrap>.btn{display:none}
+.lang{order:3;min-width:84px;min-height:46px;padding:4px 16px;border:0;border-radius:99px;background:none;box-shadow:inset 0 0 0 2px #ffffff59;color:#fff;font:700 17px/1.2 "Baloo Thambi 2","Mukta Malar",system-ui;white-space:nowrap;cursor:pointer}.lang:hover{background:#ffffff1a}
+.top .wrap>.btn{order:4}.top .wrap{gap:20px}
+@media(max-width:1180px){.lang{order:0;margin-left:auto}.menu{display:block;margin-left:0}.top .wrap{gap:10px}.top .wrap>.btn{display:none}
 .top nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;padding:8px 20px 24px;background:var(--deep)}
 .top.open nav{display:flex}.top nav a{font-size:20px;padding:12px 4px}}
 </style>
 <header class="top on-dark" id="top"><div class="wrap">
 <a class="logo" href="#home"><img src="img/logo-header.svg" width="231" height="50" alt="Fresho Mart home"></a>
+<button class="lang" id="lang" lang="ta" aria-label="தமிழில் காட்டு">தமிழ்</button>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><path d="M3 7h18M3 17h18" /></svg></button>
 <nav id="nav"><a href="#produce">Vegetables and fruits</a><a href="#shops">Our shops</a><a href="#plan">200 shops</a><a href="#partners">Partners</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="tel:+919444555721"><svg class="ic"><use href="#call"/></svg>94445 55721</a>
@@ -168,11 +171,17 @@ section{padding-block:clamp(64px,8vw,112px)}
 </div></section>
 
 <style>
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
 .head p{max-width:34em;margin-top:12px;color:var(--soft)}
 .tabs{display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--pale)}
 .tabs button{min-height:46px;padding:6px 20px;border:0;border-radius:99px;background:none;color:var(--ink);font:600 16px Digits,"Mukta Malar",system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
+[hidden]{display:none!important}
+.find{position:relative;margin-bottom:28px}
+.find .ic{position:absolute;left:20px;top:17px;width:22px;height:22px;color:var(--leaf);pointer-events:none}
+.find input{min-height:56px;padding:10px 20px 10px 54px;border-radius:99px;font-size:18px}
+.none{padding:36px 20px;border-radius:28px;background:var(--pale);text-align:center}.none .btn{margin-top:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;list-style:none}
 .goods img{width:100%;height:auto;aspect-ratio:1;padding:9%;background:var(--pale);border-radius:28px;transition:padding .35s}
 .goods li.in img{box-shadow:inset 0 0 0 4px var(--leaf)}
@@ -200,9 +209,11 @@ section{padding-block:clamp(64px,8vw,112px)}
 <section id="produce"><div class="wrap">
 <div class="head"><div><h2>Pick what you need today</h2><p>Add items to your list and send it to us on WhatsApp. We’ll reply with today’s price and what’s in the shop.</p></div>
 <div class="tabs" id="tabs" role="group" aria-label="Show"><button aria-pressed="true" data-k="">All</button><button aria-pressed="false" data-k="v">Vegetables</button><button aria-pressed="false" data-k="f">Fruits</button></div></div>
+<div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q" enterkeyhint="search" autocomplete="off" aria-label="Search vegetables and fruits" placeholder="Search tomato, தக்காளி, thakkali"></div><p class="vh" id="found" role="status"></p>
 <div id="market"><ul class="goods" id="goods"></ul>
 <div class="center"><button class="btn dark" id="moreBtn" aria-expanded="false" aria-controls="more"><span id="moreText">See more items</span><svg class="ic"><use href="#down"/></svg></button></div>
-<div class="more" id="more" hidden></div></div>
+<div class="more" id="more" hidden></div>
+<div class="none" id="none" hidden><p id="noneText"></p><a class="btn dark" id="noneAsk" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#chat"/></svg><span>Ask on WhatsApp</span></a></div></div>
 </div></section>
 
 <style>
@@ -292,7 +303,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--leaf)}
 <div><h2>Call us or send a message</h2><a class="num" href="tel:+919444555721">94445 55721</a><p>For today’s prices, bulk orders, or a new shop in your town.</p><p class="visit"><b>Visit us in Thirupattur</b><br>Tiruvannamalai Rd, Iyyanpalayam, Tirupathur, Tamil Nadu 635602<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Tiruvannamalai%20Rd%2C%20Iyyanpalayam%2C%20Tirupathur%2C%20Tamil%20Nadu%20635602">Open in Google Maps</a></p></div>
 <form id="form"><label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
 <label>Your town<input id="f-town" name="town" autocomplete="address-level2" required></label>
-<label>What is this about?<select id="f-topic" name="topic"><option>Today’s prices</option><option>Bulk order</option><option>Open a shop in my town</option><option>Something else</option></select></label>
+<label>What is this about?<select id="f-topic" name="topic"><option value="Today’s prices">Today’s prices</option><option value="Bulk order">Bulk order</option><option value="Open a shop in my town">Open a shop in my town</option><option value="Something else">Something else</option></select></label>
 <label>Message<textarea id="f-msg" name="msg" rows="3"></textarea></label>
 <button class="btn dark"><svg class="ic"><use href="#chat"/></svg>Send on WhatsApp</button>
 <p class="sent" id="sent" role="status"></p></form>
@@ -364,10 +375,75 @@ h2{font-size:31px}
 .shops,.plots{margin-top:26px}
 footer{padding:40px 0 140px}
 }
+/* ---------- Tamil: longer words and taller letters ---------- */
+html[lang=ta] h1{font-size:clamp(32px,4.5vw,64px)!important;line-height:1.16;letter-spacing:0;max-width:12em}
+html[lang=ta] h2{font-size:clamp(27px,3.5vw,44px);line-height:1.25;letter-spacing:0}
+html[lang=ta] h3{line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:1180px){html[lang=ta] .row h3{font-size:17px}}
+@media(max-width:600px){html[lang=ta] .plots h3{font-size:17px}html[lang=ta] .plots figure:first-child h3{font-size:21px}
+.top .wrap{gap:8px;width:calc(100% - 32px)}.top .logo img{height:40px}.lang{min-width:0;padding-inline:13px;font-size:16px}}
+@media(max-width:370px){.top .logo img{height:34px}}
+html[lang=ta] .btn{font-size:16px}html[lang=ta] .tabs button{font-size:15px}
+html[lang=ta] .shop h3{font-size:clamp(30px,3.8vw,50px)}
+html[lang=ta] .top nav a{font-size:16px;padding-inline:10px}
+@media(max-width:1180px){html[lang=ta] .top nav a{font-size:19px;padding-inline:4px}}
+@media(max-width:700px){html[lang=ta] .bar{padding-left:16px;gap:4px}html[lang=ta] .bar .btn{padding-inline:14px;font-size:15px}html[lang=ta] .bar button{font-size:15px}}
 </style>
 <div class="bar on-dark" id="bar" role="region" aria-label="Your shopping list"><b id="count"></b><button id="clear">Clear</button><a class="btn" id="send" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#chat"/></svg>Send list</a></div>
 <div class="float"><a target="_blank" rel="noopener" href="https://wa.me/919444555721?text=Hello%20Fresho%20Mart%2C%20I%20have%20a%20question." aria-label="WhatsApp Fresho Mart"><svg class="ic"><use href="#chat"/></svg></a><a href="tel:+919444555721" aria-label="Call Fresho Mart"><svg class="ic"><use href="#call"/></svg></a></div>
 
+<script>
+// ---------- Tamil text. English on the left must match the page exactly; edit the right side freely ----------
+const TA={
+'Vegetables and fruits':'காய்கறி, பழங்கள்','Our shops':'எங்கள் கடைகள்','200 shops':'200 கடைகள்','Partners':'பங்குதாரர்கள்','Contact':'தொடர்பு',
+'Naturally grown vegetables and fruits, with no chemicals added. Fresho Mart is open in Tirutani and Thirupattur, with 200 shops planned across Tamil Nadu.':'இயற்கையாக விளைந்த காய்கறிகள், பழங்கள். ரசாயனம் எதுவும் சேர்க்கப்படவில்லை. திருத்தணியிலும் திருப்பத்தூரிலும் Fresho Mart திறந்துள்ளது. தமிழ்நாடு முழுவதும் 200 கடைகள் திறக்கத் திட்டமிட்டுள்ளோம்.',
+'Make a shopping list':'பட்டியல் தயார் செய்யுங்கள்','Call the shop':'கடைக்கு அழைக்க',
+'Grown naturally, sold fresh':'இயற்கையாக விளைந்தது, புதிதாகக் கிடைக்கும்','தோட்டத்திலிருந்து உங்கள் ஊருக்கு':'From the garden to your town',
+'From the garden':'தோட்டத்திலிருந்து','Grown the natural way, in good soil, water and sunlight.':'நல்ல மண், நீர், சூரிய ஒளியில் இயற்கை முறையில் விளைந்தவை.',
+'Picked fresh':'புதிதாகப் பறித்தது','Harvested and brought to our shops.':'அறுவடை செய்து எங்கள் கடைகளுக்குக் கொண்டு வருகிறோம்.',
+'No chemicals added':'ரசாயனம் இல்லை','Just vegetables and fruits, as nature gives them.':'இயற்கை தரும் காய்கறிகளும் பழங்களும் அப்படியே.',
+'Every fruit and vegetable, in one shop':'எல்லாக் காய்கறிகளும் பழங்களும் ஒரே கடையில்','Drag to spin, tap to add to your list.':'சுழற்ற இழுக்கவும், பட்டியலில் சேர்க்கத் தொடவும்.',
+'Pause motion':'அசைவை நிறுத்து','Play motion':'அசைவைத் தொடங்கு',
+'Pick what you need today':'இன்று தேவையானதைத் தேர்ந்தெடுங்கள்','Add items to your list and send it to us on WhatsApp. We’ll reply with today’s price and what’s in the shop.':'பொருட்களைப் பட்டியலில் சேர்த்து WhatsApp மூலம் அனுப்புங்கள். இன்றைய விலையையும் கடையில் இருப்பதையும் தெரிவிப்போம்.',
+'All':'அனைத்தும்','Vegetables':'காய்கறிகள்','Fruits':'பழங்கள்','Show':'காட்டு','Search vegetables and fruits':'காய்கறி, பழங்களைத் தேடுங்கள்','Search tomato, தக்காளி, thakkali':'தேடுங்கள்: தக்காளி, tomato','Ask on WhatsApp':'WhatsApp-ல் கேளுங்கள்',
+'More vegetables':'மேலும் காய்கறிகள்','More fruits':'மேலும் பழங்கள்','Show fewer items':'குறைவாகக் காட்டு','Add':'சேர்',
+'kg':'கிலோ','g':'கிராம்','pc':'பீஸ்','dozen':'டஜன்','bunch':'கட்டு',
+'Two shops open now':'இரண்டு கடைகள் திறந்துள்ளன','Tirutani':'திருத்தணி','திருத்தணி':'Tirutani','Thirupattur':'திருப்பத்தூர்','திருப்பத்தூர்':'Thirupattur','Ask for directions':'வழி கேளுங்கள்','Open in Google Maps':'Google Maps-ல் பார்க்க',
+'Tiruvannamalai Rd, Iyyanpalayam,':'திருவண்ணாமலை சாலை, அய்யன்பாளையம்,','Tirupathur, Tamil Nadu 635602':'திருப்பத்தூர், தமிழ்நாடு 635602','Tiruvannamalai Rd, Iyyanpalayam, Tirupathur, Tamil Nadu 635602':'திருவண்ணாமலை சாலை, அய்யன்பாளையம், திருப்பத்தூர், தமிழ்நாடு 635602',
+'shops are coming to Tamil Nadu':'கடைகள் தமிழ்நாட்டில் வரவுள்ளன','Every leaf here is one Fresho Mart. Two are open, and the rest are on the way. Tell us if you’d like the next one in your town.':'இங்குள்ள ஒவ்வொரு இலையும் ஒரு Fresho Mart. இரண்டு திறந்துவிட்டன, மற்றவை வரவுள்ளன. அடுத்த கடை உங்கள் ஊரில் வேண்டுமா? எங்களிடம் சொல்லுங்கள்.',
+'Suggest your town':'உங்கள் ஊரைச் சொல்லுங்கள்','2 open:':'2 திறந்துள்ளன:','Tirutani, Thirupattur':'திருத்தணி, திருப்பத்தூர்','198 to come':'198 வரவுள்ளன',
+'The partners behind Fresho Mart':'Fresho Mart பங்குதாரர்கள்','Partner':'பங்குதாரர்',
+'Call us or send a message':'அழையுங்கள் அல்லது செய்தி அனுப்புங்கள்','For today’s prices, bulk orders, or a new shop in your town.':'இன்றைய விலை, மொத்த ஆர்டர், உங்கள் ஊரில் புதிய கடை பற்றி அறிய.','Visit us in Thirupattur':'திருப்பத்தூர் கடைக்கு வாருங்கள்',
+'Your name':'உங்கள் பெயர்','Your town':'உங்கள் ஊர்','What is this about?':'எதைப் பற்றி?','Today’s prices':'இன்றைய விலை','Bulk order':'மொத்த ஆர்டர்','Open a shop in my town':'என் ஊரில் கடை திறக்க','Something else':'வேறு விஷயம்','Message':'செய்தி','Send on WhatsApp':'WhatsApp-ல் அனுப்புங்கள்','Open WhatsApp':'WhatsApp திறக்க','Your message is ready. If WhatsApp didn’t open: ':'உங்கள் செய்தி தயார். WhatsApp திறக்கவில்லை என்றால்: ',
+'Clear':'அழி','Send list':'பட்டியல் அனுப்பு','Vegetables and fruits in Tirutani and Thirupattur':'திருத்தணி, திருப்பத்தூரில் காய்கறிகளும் பழங்களும்'};
+let LANG='en';
+try{if(localStorage.getItem('fresho-lang')==='ta')LANG='ta'}catch(e){}
+const T=s=>LANG==='ta'&&TA[s]||s;
+{
+  // Remember every translatable piece of the page once, then swap the words in place
+  const nodes=[],attrs=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(TA[k]&&!n.parentElement.closest('script,style,.strip,#hint,#pause,#lang'))nodes.push([n,n.nodeValue,k])}
+  for(const a of ['placeholder','aria-label'])document.querySelectorAll(`[${a}]`).forEach(e=>{const k=e.getAttribute(a);if(TA[k])attrs.push([e,a,k])});
+  const h1=document.querySelector('h1'),en=h1.innerHTML,ta='தோட்டத்திலிருந்து புதிதாக உங்கள் ஊருக்கு'.split(' ').map((x,i)=>`<span style="--i:${i}">${x}</span>`).join(' ');
+  const b=document.getElementById('lang');
+  const paint=()=>{
+    document.documentElement.lang=LANG;
+    nodes.forEach(([n,raw,k])=>{n.nodeValue=raw.replace(k,()=>T(k));const p=n.parentElement;if(p.lang||TA[TA[k]]===k)p.lang=/[\u0b80-\u0bff]/.test(n.nodeValue)?'ta':'en'});
+    attrs.forEach(([e,a,k])=>e.setAttribute(a,T(k)));
+    h1.innerHTML=LANG==='ta'?ta:en;
+    b.textContent=LANG==='ta'?'English':'தமிழ்';b.lang=LANG==='ta'?'en':'ta';b.setAttribute('aria-label',LANG==='ta'?'English: show in English':'தமிழ்: தமிழில் காட்டு');
+    document.getElementById('hint').textContent=T('Drag to spin, tap to add to your list.');
+  };
+  if(LANG==='ta')paint();
+  b.addEventListener('click',()=>{
+    // Keep the visitor at the same section, since Tamil and English run to different lengths
+    const at=[...document.querySelectorAll('section')].find(x=>x.getBoundingClientRect().bottom>90),y=at&&at.getBoundingClientRect().top;
+    LANG=LANG==='ta'?'en':'ta';try{localStorage.setItem('fresho-lang',LANG)}catch(e){}
+    paint();document.dispatchEvent(new Event('langchange'));
+    if(at&&scrollY>0)scrollBy({top:at.getBoundingClientRect().top-y,behavior:'instant'});
+  });
+}
+</script>
 <script>
 {
 const WA='https://wa.me/919444555721?text=';
@@ -410,24 +486,50 @@ const photos=items.slice();items.push(...extra);
 let list={};
 try{list=JSON.parse(localStorage.getItem('fresho-list'))||{}}catch(e){}
 
-$('goods').innerHTML=photos.map(([p,en,ta,k])=>`<li data-id="${p}" data-kind="${k}"><img src="img/${p}.jpg" width="420" height="420" alt="${en}" loading="lazy"><div class="row"><div><h3>${en}</h3><p lang="ta">${ta}</p></div><span class="ctl"></span></div></li>`).join('');
+$('goods').innerHTML=photos.map(([p,en,ta,k])=>`<li data-id="${p}" data-kind="${k}"><img src="img/${p}.jpg" width="420" height="420" alt="${en}" loading="lazy"><div class="row"><div class="nm"><h3>${en}</h3><p lang="ta">${ta}</p></div><span class="ctl"></span></div></li>`).join('');
 
-$('more').innerHTML=[['v','More vegetables'],['f','More fruits']].map(([k,t])=>`<div data-kind="${k}"><h3>${t}</h3><ul>${extra.filter(i=>i[3]===k).map(([id,en,ta])=>`<li data-id="${id}" data-kind="${k}"><div><b>${en}</b><p lang="ta">${ta}</p></div><span class="ctl"></span></li>`).join('')}</ul></div>`).join('');
-const label=o=>$('moreText').textContent=o?'Show fewer items':`See ${extra.length} more items`;label(false);
-$('moreBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('moreBtn').setAttribute('aria-expanded',o);label(o);if(!o)$('moreBtn').scrollIntoView({block:'center'})});
+$('more').innerHTML=[['v','More vegetables'],['f','More fruits']].map(([k,t])=>`<div data-kind="${k}"><h3 data-t="${t}">${t}</h3><ul>${extra.filter(i=>i[3]===k).map(([id,en,ta])=>`<li data-id="${id}" data-kind="${k}"><div class="nm"><b>${en}</b><p lang="ta">${ta}</p></div><span class="ctl"></span></li>`).join('')}</ul></div>`).join('');
+
+// Tamil typed in English letters, so "thakkali" or "vengayam" also finds the item
+const also={tomato:'thakkali takkali',banana:'vazhaipazham valaipalam','small-onion':'chinna vengayam sambar onion',mango:'mambazham mampalam maanga',brinjal:'kathirikai kathirikkai eggplant',pomegranate:'mathulai madhulai',okra:'vendakkai vendaikai okra bhindi',papaya:'pappali',carrot:'karat',guava:'koyya',drumstick:'murungakkai murungai',watermelon:'tharpoosani dharboosani',coriander:'kothamalli',grapes:'thiratchai dratchai','green-chilli':'pachai milagai chili',orange:'aaranju',
+potato:'urulai kizhangu urulaikilangu','big-onion':'periya vengayam',beetroot:'beet',radish:'mullangi',cabbage:'muttaikose muttaikos',cauliflower:'cauli',beans:'beans','broad-beans':'avarakkai avaraikkai','cluster-beans':'kothavarangai','bitter-gourd':'pavakkai pagarkai','snake-gourd':'pudalangai','ridge-gourd':'peerkangai','bottle-gourd':'suraikkai sorakkai',pumpkin:'manjal poosani parangikai','ash-gourd':'vellai poosani',cucumber:'vellarikkai',capsicum:'kudaimilagai kodamilagai','raw-banana':'vazhakkai valakkai','chow-chow':'chayote','sweet-potato':'sakkaravalli kizhangu',yam:'senai kizhangu',ginger:'inji',garlic:'poondu',lemon:'elumichai','curry-leaves':'kariveppilai karuveppilai',mint:'pudina',greens:'keerai spinach',coconut:'thengai',
+apple:'apple','sweet-lime':'sathukudi mosambi',pineapple:'annasi',sapota:'sapotta chikoo','custard-apple':'seethapazham sitaphal',jackfruit:'palapazham','black-grapes':'karuppu thiratchai',muskmelon:'mulampazham',amla:'nellikkai gooseberry',fig:'athipazham','red-banana':'sevvazhai','dragon-fruit':'dragon',pear:'perikkai',kiwi:'kiwi'};
+const key=s=>s.normalize('NFC').toLowerCase().replace(/[\s-]+/g,'');
+const words=Object.fromEntries(items.map(([id,en,ta])=>[id,[en,ta,...(also[id]||'').split(' '),also[id]||''].map(key)]));
+let open=false,kind='';
+function filter(){
+  const raw=$('q').value.trim(),q=key(raw);let n=0;
+  document.querySelectorAll('#market li').forEach(li=>{const ok=(!kind||li.dataset.kind===kind)&&(!q||words[li.dataset.id].some((x,i)=>i<2?x.includes(q):x.startsWith(q)));li.hidden=!ok;if(ok)n++});
+  document.querySelectorAll('#more>div').forEach(d=>d.hidden=!d.querySelector('li:not([hidden])'));
+  $('goods').hidden=!$('goods').querySelector('li:not([hidden])');
+  $('more').hidden=q?!$('more').querySelector('li:not([hidden])'):!open;
+  $('more').style.marginTop=$('goods').hidden?0:'';
+  $('moreBtn').parentElement.hidden=!!q;$('none').hidden=n>0;
+  $('found').textContent=q?(LANG==='ta'?`${n} பொருட்கள் கிடைத்தன`:`${n} found`):'';
+  if(!n){
+    $('noneText').textContent=LANG==='ta'?`“${raw}” பட்டியலில் இல்லை. கடையில் இருக்கிறதா என்று கேளுங்கள்.`:`“${raw}” isn’t on our list. Ask us if the shop has it.`;
+    $('noneAsk').href=WA+encodeURIComponent(LANG==='ta'?`வணக்கம் Fresho Mart, ${raw} கிடைக்குமா?`:`Hello Fresho Mart, do you have ${raw}?`);
+  }
+}
+const setKind=k=>{kind=k;for(const t of $('tabs').children)t.setAttribute('aria-pressed',t.dataset.k===k)};
+$('q').addEventListener('input',()=>{if($('q').value.trim())setKind('');filter()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
+const label=()=>$('moreText').textContent=open?T('Show fewer items'):LANG==='ta'?`மேலும் ${extra.length} பொருட்கள்`:`See ${extra.length} more items`;
+$('moreBtn').addEventListener('click',()=>{open=!open;$('moreBtn').setAttribute('aria-expanded',open);label();filter();if(!open)$('moreBtn').scrollIntoView({block:'center'})});
 
 function draw(id){
   const li=document.querySelector(`[data-id="${id}"]`),it=items.find(i=>i[0]===id),q=list[id];
+  const nm=LANG==='ta'?it[2]:it[1];
   li.classList.toggle('in',!!q);
   li.querySelector('.ctl').innerHTML=q
-    ?`<span class="qty"><button data-d="-1" aria-label="Less ${it[1]}">−</button><span>${q} ${it[4]}</span><button data-d="1" aria-label="More ${it[1]}">+</button></span>`
-    :`<button class="add" style="width:100%" data-d="1" aria-label="Add ${it[1]}">Add</button>`;
+    ?`<span class="qty"><button data-d="-1" aria-label="− ${nm}">−</button><span>${q} ${T(it[4])}</span><button data-d="1" aria-label="+ ${nm}">+</button></span>`
+    :`<button class="add" style="width:100%" data-d="1" aria-label="${T('Add')} ${nm}">${T('Add')}</button>`;
 }
 function total(){
   const on=items.filter(i=>list[i[0]]);
   $('bar').classList.toggle('show',on.length>0);
-  $('count').textContent=on.length+(on.length===1?' item':' items');
-  $('send').href=WA+encodeURIComponent('Hello Fresho Mart, my list:\n'+on.map(i=>`- ${i[1]}: ${list[i[0]]} ${i[4]}`).join('\n')+'\nPlease share today\'s price.');
+  $('count').textContent=on.length+(LANG==='ta'?(on.length===1?' பொருள்':' பொருட்கள்'):on.length===1?' item':' items');
+  $('send').href=WA+encodeURIComponent((LANG==='ta'?'வணக்கம் Fresho Mart, என் பட்டியல்:\n':'Hello Fresho Mart, my list:\n')+on.map(i=>`- ${LANG==='ta'?`${i[2]} (${i[1]})`:i[1]}: ${list[i[0]]} ${T(i[4])}`).join('\n')+(LANG==='ta'?'\nஇன்றைய விலையைச் சொல்லுங்கள்.':'\nPlease share today\'s price.'));
   try{localStorage.setItem('fresho-list',JSON.stringify(list))}catch(e){}
 }
 $('market').addEventListener('click',e=>{
@@ -440,12 +542,17 @@ $('market').addEventListener('click',e=>{
 });
 $('market').addEventListener('addone',e=>{const it=items.find(i=>i[0]===e.detail);list[it[0]]=(list[it[0]]||0)+it[5];draw(it[0]);total()});
 $('clear').addEventListener('click',()=>{list={};items.forEach(i=>draw(i[0]));total()});
-items.forEach(i=>draw(i[0]));total();
+// Everything the script writes, redrawn in the chosen language
+function speak(){
+  for(const [id,en,ta] of items){const [a,b]=document.querySelector(`#market [data-id="${id}"] .nm`).children,x=LANG==='ta';a.textContent=x?ta:en;a.lang=x?'ta':'en';b.textContent=x?en:ta;b.lang=x?'en':'ta';draw(id)}
+  document.querySelectorAll('#more [data-t]').forEach(h=>h.textContent=T(h.dataset.t));
+  $('sent').textContent='';label();total();filter();
+}
+speak();document.addEventListener('langchange',speak);
 
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  for(const t of $('tabs').children)t.setAttribute('aria-pressed',t===b);
-  for(const li of document.querySelectorAll('#goods>li,#more>div'))li.hidden=!!b.dataset.k&&li.dataset.kind!==b.dataset.k;
+  $('q').value='';setKind(b.dataset.k);filter();
 });
 
 // Change OPEN when a new shop opens
@@ -466,9 +573,9 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=i=>$(i).value.trim();
   const a=document.createElement('a');
-  a.href=WA+encodeURIComponent(`Hello Fresho Mart, I'm ${v('f-name')} from ${v('f-town')}.\nAbout: ${v('f-topic')}${v('f-msg')?'\n'+v('f-msg'):''}`);
-  a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp';
-  $('sent').replaceChildren('Your message is ready. If WhatsApp didn’t open: ',a);
+  a.href=WA+encodeURIComponent((LANG==='ta'?`வணக்கம் Fresho Mart, நான் ${v('f-name')}, ஊர்: ${v('f-town')}.\n${T(v('f-topic'))}`:`Hello Fresho Mart, I'm ${v('f-name')} from ${v('f-town')}.\nAbout: ${v('f-topic')}`)+(v('f-msg')?'\n'+v('f-msg'):''));
+  a.target='_blank';a.rel='noopener';a.textContent=T('Open WhatsApp');
+  $('sent').replaceChildren(T('Your message is ready. If WhatsApp didn’t open: '),a);
   a.click();
 });
 }
@@ -504,7 +611,7 @@ const drop=e=>{
   if(e.type==='pointerup'&&g.k&&Math.abs(e.clientX-g.from)<7){
     const it=items.find(i=>i.dataset.k===g.k);
     document.querySelector(`.goods [data-id="${g.k}"] [data-d="1"]`).dispatchEvent(new CustomEvent('pick',{bubbles:true,detail:it.getBoundingClientRect()}));
-    $('hint').textContent=document.querySelector(`.goods [data-id="${g.k}"] h3`).textContent+' added to your list.';
+    $('hint').textContent=document.querySelector(`.goods [data-id="${g.k}"] h3`).textContent+(LANG==='ta'?' பட்டியலில் சேர்ந்தது.':' added to your list.');
   }
 };
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
@@ -534,6 +641,7 @@ $('market').addEventListener('pick',e=>{const id=e.target.closest('li').dataset.
 $('market').addEventListener('click',e=>{const b=e.target.closest('[data-d="1"]');if(!b)return;const li=b.closest('li'),im=li.querySelector('img');if(im)flyFrom(li.dataset.id,im.getBoundingClientRect());else{const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top)}},true);
 
 let on=!calm;
+const pauseText=()=>$('pause').textContent=T(on?'Pause motion':'Play motion');pauseText();document.addEventListener('langchange',pauseText);
 if(calm)$('pause').hidden=true;
 else{
   root.classList.add('motion');
@@ -608,7 +716,7 @@ else{
   };
   const wake=()=>{if(!run&&on&&!document.hidden)run=requestAnimationFrame(tick)};
   document.addEventListener('visibilitychange',()=>{last=performance.now();wake()});
-  $('pause').addEventListener('click',()=>{on=!on;root.classList.toggle('still',!on);$('pause').setAttribute('aria-pressed',!on);$('pause').textContent=on?'Pause motion':'Play motion';last=performance.now();wake()});
+  $('pause').addEventListener('click',()=>{on=!on;root.classList.toggle('still',!on);$('pause').setAttribute('aria-pressed',!on);$('pause').textContent=T(on?'Pause motion':'Play motion');last=performance.now();wake()});
   wake();
 }
 }
