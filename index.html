@@ -302,6 +302,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--leaf)}
 <style>
 footer{background:var(--deep);color:#d5e6d4;padding:48px 0 120px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.credit{flex-basis:100%;padding-top:14px;border-top:1px solid #ffffff24;text-align:center;font-size:16px}footer .credit a{color:var(--lime)}
 .float{position:fixed;right:18px;bottom:18px;z-index:15;display:grid;gap:10px}
 .float a{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--deep);box-shadow:0 6px 20px #07321940}
 .float a+a{background:#fff}.float .ic{width:24px;height:24px}
@@ -310,7 +311,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justif
 .bar button{min-height:44px;border:0;background:none;color:#d5e6d4;font:600 16px Digits,"Mukta Malar",system-ui;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.bar{width:calc(100% - 24px);bottom:12px;gap:8px;padding-left:20px;justify-content:space-between}.bar .btn{padding-inline:18px;font-size:16px}.bar.show~.float{display:none}.float a{width:50px;height:50px}}
 </style>
-<footer class="on-dark"><div class="wrap"><a class="logo" href="#home"><img src="img/logo.svg" width="150" height="140" alt="Fresho Mart" loading="lazy"></a><span>Vegetables and fruits in Tirutani and Thirupattur</span><a href="tel:+919444555721">94445 55721</a><span>© 2026 Fresho Mart</span></div></footer>
+<footer class="on-dark"><div class="wrap"><a class="logo" href="#home"><img src="img/logo.svg" width="150" height="140" alt="Fresho Mart" loading="lazy"></a><span>Vegetables and fruits in Tirutani and Thirupattur</span><a href="tel:+919444555721">94445 55721</a><span>© 2026 Fresho Mart</span><span class="credit">Developed by <a target="_blank" rel="noopener" href="https://thinkthroughtechnology.in/">Think Through Technology</a></span></div></footer>
 
 <style>
 /* ---------- Tablet and phone layout ---------- */
@@ -361,7 +362,7 @@ h2{font-size:31px}
 .plan .btn{width:100%}.key{justify-content:space-between;gap:4px 12px}
 .people{margin-top:28px}.people li{padding:16px}.people i{width:62px;height:62px;font-size:27px}
 .shops,.plots{margin-top:26px}
-footer{padding:40px 0 112px}
+footer{padding:40px 0 140px}
 }
 </style>
 <div class="bar on-dark" id="bar" role="region" aria-label="Your shopping list"><b id="count"></b><button id="clear">Clear</button><a class="btn" id="send" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#chat"/></svg>Send list</a></div>
