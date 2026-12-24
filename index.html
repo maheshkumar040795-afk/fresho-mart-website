@@ -416,8 +416,8 @@ const TA={
 'Call us or send a message':'அழையுங்கள் அல்லது செய்தி அனுப்புங்கள்','For today’s prices, bulk orders, or a new shop in your town.':'இன்றைய விலை, மொத்த ஆர்டர், உங்கள் ஊரில் புதிய கடை பற்றி அறிய.','Visit us in Thirupattur':'திருப்பத்தூர் கடைக்கு வாருங்கள்',
 'Your name':'உங்கள் பெயர்','Your town':'உங்கள் ஊர்','What is this about?':'எதைப் பற்றி?','Today’s prices':'இன்றைய விலை','Bulk order':'மொத்த ஆர்டர்','Open a shop in my town':'என் ஊரில் கடை திறக்க','Something else':'வேறு விஷயம்','Message':'செய்தி','Send on WhatsApp':'WhatsApp-ல் அனுப்புங்கள்','Open WhatsApp':'WhatsApp திறக்க','Your message is ready. If WhatsApp didn’t open: ':'உங்கள் செய்தி தயார். WhatsApp திறக்கவில்லை என்றால்: ',
 'Clear':'அழி','Send list':'பட்டியல் அனுப்பு','Vegetables and fruits in Tirutani and Thirupattur':'திருத்தணி, திருப்பத்தூரில் காய்கறிகளும் பழங்களும்'};
+// The site always opens in English; the header button switches to Tamil
 let LANG='en';
-try{if(localStorage.getItem('fresho-lang')==='ta')LANG='ta'}catch(e){}
 const T=s=>LANG==='ta'&&TA[s]||s;
 {
   // Remember every translatable piece of the page once, then swap the words in place
@@ -434,11 +434,10 @@ const T=s=>LANG==='ta'&&TA[s]||s;
     b.textContent=LANG==='ta'?'English':'தமிழ்';b.lang=LANG==='ta'?'en':'ta';b.setAttribute('aria-label',LANG==='ta'?'English: show in English':'தமிழ்: தமிழில் காட்டு');
     document.getElementById('hint').textContent=T('Drag to spin, tap to add to your list.');
   };
-  if(LANG==='ta')paint();
   b.addEventListener('click',()=>{
     // Keep the visitor at the same section, since Tamil and English run to different lengths
     const at=[...document.querySelectorAll('section')].find(x=>x.getBoundingClientRect().bottom>90),y=at&&at.getBoundingClientRect().top;
-    LANG=LANG==='ta'?'en':'ta';try{localStorage.setItem('fresho-lang',LANG)}catch(e){}
+    LANG=LANG==='ta'?'en':'ta';
     paint();document.dispatchEvent(new Event('langchange'));
     if(at&&scrollY>0)scrollBy({top:at.getBoundingClientRect().top-y,behavior:'instant'});
   });
