@@ -139,14 +139,14 @@ section{padding-block:clamp(64px,8vw,112px)}
 <style>
 .farm{padding-bottom:0}
 .farm .ta{margin-top:10px;font-size:22px;font-weight:600;color:var(--leaf)}
-.plots{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px 20px;margin:36px 0 0}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin:36px 0 0}
 .plots figure{margin:0}
-.pic{overflow:hidden;height:clamp(300px,34vw,460px);border-radius:28px}
+.pic{overflow:hidden;aspect-ratio:4/3;border-radius:28px}
 .pic img{width:100%;height:100%;object-fit:cover;animation:breathe 16s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.16) translate(-2%,1%)}}
 .plots h3{margin-top:18px;font-size:24px;font-weight:700;line-height:1.15}
 .plots p{margin-top:4px;color:var(--soft);max-width:32em}
-@media(max-width:860px){.plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.plots figure:first-child{grid-column:1/-1}.pic{height:clamp(220px,58vw,420px);border-radius:22px}.plots h3{font-size:21px}}
+@media(max-width:860px){.plots{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.pic{border-radius:22px}.plots h3{font-size:21px}}
 </style>
 <section class="farm" id="garden"><div class="wrap">
 <h2>Grown naturally, sold fresh</h2><p class="ta" lang="ta">தோட்டத்திலிருந்து உங்கள் ஊருக்கு</p>
@@ -154,6 +154,9 @@ section{padding-block:clamp(64px,8vw,112px)}
 <figure><div class="pic"><img src="img/farm-field.jpg" width="1400" height="933" alt="Rows of vegetable plants on a farm at sunrise, with two baskets of fresh harvest" loading="lazy"></div><figcaption><h3>From the garden</h3><p>Grown the natural way, in good soil, water and sunlight.</p></figcaption></figure>
 <figure><div class="pic"><img src="img/farm-picking.jpg" width="800" height="1000" alt="Hands picking a ripe tomato from the plant" loading="lazy"></div><figcaption><h3>Picked fresh</h3><p>Harvested and brought to our shops.</p></figcaption></figure>
 <figure><div class="pic"><img src="img/farm-basket.jpg" width="800" height="1000" alt="Basket of brinjal, okra, chillies, tomatoes and drumstick on the farm" loading="lazy"></div><figcaption><h3>No chemicals added</h3><p>Just vegetables and fruits, as nature gives them.</p></figcaption></figure>
+<figure><div class="pic"><img src="img/farm-vegetables.jpg" width="800" height="600" alt="Fresh tomatoes, brinjal and ladies finger" loading="lazy"></div><figcaption><h3>Everyday vegetables</h3><p>Tomato, brinjal, ladies finger and more.</p></figcaption></figure>
+<figure><div class="pic"><img src="img/farm-fruits.jpg" width="800" height="600" alt="Bananas, mangoes, papaya, guava and pomegranate" loading="lazy"></div><figcaption><h3>Ripe fruits</h3><p>Banana, mango, papaya, guava and more.</p></figcaption></figure>
+<figure><div class="pic"><img src="img/farm-cooking.jpg" width="800" height="600" alt="Small onions, carrots, green chillies and ladies finger" loading="lazy"></div><figcaption><h3>For daily cooking</h3><p>Small onions, carrots and green chillies.</p></figcaption></figure>
 </div></div></section>
 
 <style>
@@ -371,7 +374,6 @@ h2{font-size:31px}
 .hero h1{font-size:clamp(38px,11.4vw,50px)}
 .acts{flex-wrap:wrap;gap:10px}.acts .btn{flex:1 1 auto;padding-inline:14px;font-size:16px;gap:8px}
 .farm .ta{font-size:20px}.plots h3{font-size:18px;margin-top:12px}.plots p{font-size:15px;line-height:1.45}
-.plots figure:first-child h3{font-size:22px}.plots figure:first-child p{font-size:17px}
 .strip span{font-size:20px;padding:8px 18px}.strip img{width:44px;height:44px}
 .ring{height:350px}.orbit{padding-block:48px 28px}
 .center,.more{margin-top:32px}.center .btn{width:100%}
@@ -385,7 +387,7 @@ html[lang=ta] h1{font-size:clamp(32px,4.5vw,64px)!important;line-height:1.16;let
 html[lang=ta] h2{font-size:clamp(27px,3.5vw,44px);line-height:1.25;letter-spacing:0}
 html[lang=ta] h3{line-height:1.3;overflow-wrap:anywhere}
 @media(max-width:1180px){html[lang=ta] .row h3{font-size:17px}}
-@media(max-width:600px){html[lang=ta] .plots h3{font-size:17px}html[lang=ta] .plots figure:first-child h3{font-size:21px}
+@media(max-width:600px){html[lang=ta] .plots h3{font-size:17px}
 .top .wrap{gap:8px;width:calc(100% - 32px)}.top .logo img{height:40px}.lang{min-width:0;padding-inline:13px;font-size:16px}}
 @media(max-width:370px){.top .logo img{height:34px}}
 html[lang=ta] .btn{font-size:16px}html[lang=ta] .tabs button{font-size:15px}
@@ -406,6 +408,7 @@ const TA={
 'Grown naturally, sold fresh':'இயற்கையாக விளைந்தது, புதிதாகக் கிடைக்கும்','தோட்டத்திலிருந்து உங்கள் ஊருக்கு':'From the garden to your town',
 'From the garden':'தோட்டத்திலிருந்து','Grown the natural way, in good soil, water and sunlight.':'நல்ல மண், நீர், சூரிய ஒளியில் இயற்கை முறையில் விளைந்தவை.',
 'Picked fresh':'புதிதாகப் பறித்தது','Harvested and brought to our shops.':'அறுவடை செய்து எங்கள் கடைகளுக்குக் கொண்டு வருகிறோம்.',
+'Everyday vegetables':'தினசரி காய்கறிகள்','Tomato, brinjal, ladies finger and more.':'தக்காளி, கத்தரிக்காய், வெண்டைக்காய் மற்றும் பல.','Ripe fruits':'பழுத்த பழங்கள்','Banana, mango, papaya, guava and more.':'வாழைப்பழம், மாம்பழம், பப்பாளி, கொய்யா மற்றும் பல.','For daily cooking':'அன்றாடச் சமையலுக்கு','Small onions, carrots and green chillies.':'சின்ன வெங்காயம், கேரட், பச்சை மிளகாய்.',
 'No chemicals added':'ரசாயனம் இல்லை','Just vegetables and fruits, as nature gives them.':'இயற்கை தரும் காய்கறிகளும் பழங்களும் அப்படியே.',
 'Every fruit and vegetable, in one shop':'எல்லாக் காய்கறிகளும் பழங்களும் ஒரே கடையில்','Drag to spin, tap to add to your list.':'சுழற்ற இழுக்கவும், பட்டியலில் சேர்க்கத் தொடவும்.',
 'Pause motion':'அசைவை நிறுத்து','Play motion':'அசைவைத் தொடங்கு',
