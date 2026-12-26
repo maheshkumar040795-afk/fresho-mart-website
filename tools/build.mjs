@@ -88,7 +88,7 @@ function page({path,title,desc,h1,ta,lead,acts,photo,alt,body,crumbs,data=[],end
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fresho Mart"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="${up}img/favicon.svg"><link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png">
+<link rel="icon" href="${up}favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="${up}img/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="${up}img/favicon-96.png"><link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;700;800&family=Mukta+Malar:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="${up}css/page.css">
